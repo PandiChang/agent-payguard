@@ -1,0 +1,29 @@
+{
+  "name": "agent-payguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent Payguard — a policy gate between an AI agent and its Hedera account. Every spend is proposed as a structured intent, checked against a policy (limits, allowlists, human-approval threshold), and every decision is written to an HCS audit trail.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "demo": "tsx scripts/demo.ts",
+    "agent": "tsx src/agent/run.ts",
+    "console": "tsx src/console/server.ts",
+    "setup:accounts": "tsx scripts/setup-accounts.ts",
+    "setup:topic": "tsx scripts/setup-topic.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@hashgraph/hedera-agent-kit": "^4.2.0",
+    "@hiero-ledger/sdk": "^2.91.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
