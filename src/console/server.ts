@@ -116,6 +116,8 @@ const server = createServer(async (req, res) => {
         if (form.get("daily")) p.dailyLimit.HBAR = form.get("daily")!;
         if (form.get("threshold")) p.approvalThreshold.HBAR = form.get("threshold")!;
         store.setPolicy(p, "console edit");
+        const policyEvent = store.auditTrail().at(-1);
+        if (policyEvent && policyEvent.type === "policy_updated") await gateway.publishAppended(policyEvent);
       } else if (url.pathname === "/approve") {
         await gateway.humanApprove(form.get("id") ?? "", "approved in console");
       } else if (url.pathname === "/reject") {
