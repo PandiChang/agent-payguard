@@ -12,7 +12,8 @@
     "agent": "tsx src/agent/run.ts",
     "console": "tsx src/console/server.ts",
     "setup:accounts": "tsx scripts/setup-accounts.ts",
-    "setup:topic": "tsx scripts/setup-topic.ts"
+    "setup:topic": "tsx scripts/setup-topic.ts",
+    "publish:pending-audit": "tsx scripts/publish-pending-audit.ts"
   },
   "license": "MIT",
   "dependencies": {

@@ -131,10 +131,15 @@ npm run demo -- --live             # the four acts, on testnet for real
 
 - Event: ETHGlobal Agentic Markets 2026 (async, Dec 3–10, 2026); project
   submitted by Dec 6, 17:00 UTC. Solo entry.
-- Prize targeted: Hedera — Smartest DeFi Agent ($7,000). The on-chain
-  proof (agent account, HCS topic, key transactions) is linked from the
-  console's ledger view and will be listed here once the live run
-  completes.
+- Prize targeted: Hedera — Smartest DeFi Agent ($7,000).
+- **On-chain proof (Hedera testnet, live run 2026-12-05, all links verified)**:
+  - Agent account: [0.0.11733255](https://hashscan.io/testnet/account/0.0.11733255)
+  - HCS audit topic: [0.0.11733511](https://hashscan.io/testnet/topic/0.0.11733511) — 18 events for the recorded demo run (policy edit, 5 strategy ticks, all four acts), replayable from the Mirror Node
+  - Act 1 — small payment, APPROVE → executed: [tx](https://hashscan.io/testnet/transaction/0.0.11733255@1796418333.601442202)
+  - Act 2 — large payment, ESCALATE → human-approved → executed: [tx](https://hashscan.io/testnet/transaction/0.0.11733255@1796418341.246400294)
+  - Act 3 — payment to a non-allowlisted stranger: REJECTED at the gate; no transaction exists, by design
+  - Act 4 — strategy swap, APPROVE → executed on SaucerSwap V2: [tx](https://hashscan.io/testnet/transaction/0x85cb893d91e948220f881efa12f0a64649fa201a510e76d1ea066e6e7b29f74b)
+  - Demo token (atomic-swap fallback venue): [0.0.11733350](https://hashscan.io/testnet/token/0.0.11733350)
 - **AI tooling disclosure**: this project was built with an AI coding
   agent (Muse / Muse Spark) under human direction — architecture,
   product decisions, policy parameters and the submission itself are the
