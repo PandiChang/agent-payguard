@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { evaluateIntent } from "../policy/engine.js";
 import type { Intent, Policy } from "../policy/types.js";
-import type { Store, IntentRecord } from "../lib/store.js";
+import type { Store, IntentRecord, AuditEvent } from "../lib/store.js";
 import type { HcsAudit } from "../audit/hcs.js";
 import type { Executor } from "./executors.js";
 
@@ -26,6 +26,13 @@ export class Gateway {
 
   private async log(type: Parameters<Store["appendAudit"]>[0]["type"], intentId: string | undefined, payload: Record<string, unknown>): Promise<void> {
     const event = this.store.appendAudit({ type, intentId, payload });
+    await this.publishAppended(event);
+  }
+
+  /** Publish an event that was appended to the store outside the gateway
+   *  (agent notes, console policy edits) so the on-chain trail stays
+   *  complete, and stamp its HCS sequence number back into the store. */
+  async publishAppended(event: AuditEvent): Promise<void> {
     const seq = await this.audit.publish(event);
     if (seq !== undefined) {
       event.hcsSequence = seq;
