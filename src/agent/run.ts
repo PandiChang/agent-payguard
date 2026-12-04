@@ -28,7 +28,8 @@ async function main(): Promise<void> {
     try {
       const quote = await fetchSauceQuote();
       const outcome = decide(state, strategyCfg, quote);
-      store.appendAudit({ type: "agent_note", payload: { tick: i + 1, note: outcome.note, quote } });
+      const noteEvent = store.appendAudit({ type: "agent_note", payload: { tick: i + 1, note: outcome.note, quote } });
+      await gateway.publishAppended(noteEvent);
       console.log(`[agent] tick ${i + 1}: ${outcome.note}`);
       if (outcome.intent) {
         const rec = await gateway.propose(outcome.intent);
