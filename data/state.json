@@ -1,0 +1,409 @@
+{
+  "policy": {
+    "killSwitch": false,
+    "allowedAssets": [
+      "HBAR"
+    ],
+    "counterpartyAllowlist": [
+      "0.0.11733259",
+      "0.0.1414040"
+    ],
+    "perTxLimit": {
+      "HBAR": "50"
+    },
+    "dailyLimit": {
+      "HBAR": "100"
+    },
+    "approvalThreshold": {
+      "HBAR": "10"
+    }
+  },
+  "records": {
+    "03d59cc9-04f5-4fcf-a4b9-10ad121a2b02": {
+      "intent": {
+        "kind": "service_payment",
+        "asset": "HBAR",
+        "amount": "1.5",
+        "counterparty": "0.0.11733259",
+        "rationale": "Paying for this tick's market-data pull (my own operating input).",
+        "id": "03d59cc9-04f5-4fcf-a4b9-10ad121a2b02",
+        "createdAt": "2026-12-04T21:05:38.622Z"
+      },
+      "decision": {
+        "verdict": "APPROVE",
+        "reasons": [
+          "WITHIN_LIMITS"
+        ],
+        "decidedBy": "default",
+        "evaluatedAt": "2026-12-04T21:05:39.600Z"
+      },
+      "status": "executed",
+      "updatedAt": "2026-12-04T21:05:42.381Z",
+      "txId": "0.0.11733255@1796418333.601442202"
+    },
+    "155b763a-a136-453f-9c03-ea8f879308e9": {
+      "intent": {
+        "kind": "hbar_transfer",
+        "asset": "HBAR",
+        "amount": "25",
+        "counterparty": "0.0.11733259",
+        "rationale": "Rebalancing float to the demo counterparty ahead of the DCA window.",
+        "id": "155b763a-a136-453f-9c03-ea8f879308e9",
+        "createdAt": "2026-12-04T21:05:42.382Z"
+      },
+      "decision": {
+        "verdict": "ESCALATE",
+        "reasons": [
+          "ABOVE_APPROVAL_THRESHOLD"
+        ],
+        "decidedBy": "approvalThreshold",
+        "evaluatedAt": "2026-12-04T21:05:43.638Z"
+      },
+      "status": "executed",
+      "updatedAt": "2026-12-04T21:05:47.159Z",
+      "humanNote": "demo: owner approved in console",
+      "txId": "0.0.11733255@1796418341.246400294"
+    },
+    "6fb251e9-42f0-4dcb-b12b-30b42882fab0": {
+      "intent": {
+        "kind": "hbar_transfer",
+        "asset": "HBAR",
+        "amount": "1",
+        "counterparty": "0.0.9999999",
+        "rationale": "An unverified account asked for a 'refund'. Not on my allowlist.",
+        "id": "6fb251e9-42f0-4dcb-b12b-30b42882fab0",
+        "createdAt": "2026-12-04T21:05:47.160Z"
+      },
+      "decision": {
+        "verdict": "REJECT",
+        "reasons": [
+          "COUNTERPARTY_NOT_ALLOWLISTED"
+        ],
+        "decidedBy": "counterpartyAllowlist",
+        "evaluatedAt": "2026-12-04T21:05:48.394Z"
+      },
+      "status": "rejected",
+      "updatedAt": "2026-12-04T21:05:49.691Z"
+    },
+    "9961da55-f991-4df0-977e-bf3575c1f8e3": {
+      "intent": {
+        "kind": "swap",
+        "asset": "HBAR",
+        "amount": "2",
+        "counterparty": "0.0.1414040",
+        "receiveAsset": "0.0.1183558",
+        "rationale": "Smart DCA dip-buy: SAUCE -3.4% vs baseline; one tranche, min-out set from the live pool quote.",
+        "meta": {
+          "strategy": "smart-dca-dip-buy",
+          "minReceiveUnits": "75000000",
+          "rate": 38.4
+        },
+        "id": "9961da55-f991-4df0-977e-bf3575c1f8e3",
+        "createdAt": "2026-12-04T21:05:49.692Z"
+      },
+      "decision": {
+        "verdict": "APPROVE",
+        "reasons": [
+          "WITHIN_LIMITS"
+        ],
+        "decidedBy": "default",
+        "evaluatedAt": "2026-12-04T21:05:57.821Z"
+      },
+      "status": "executed",
+      "updatedAt": "2026-12-04T21:06:30.930Z",
+      "txId": "0x85cb893d91e948220f881efa12f0a64649fa201a510e76d1ea066e6e7b29f74b"
+    }
+  },
+  "audit": [
+    {
+      "seq": 1,
+      "at": "2026-12-04T20:35:22.428Z",
+      "type": "policy_updated",
+      "payload": {
+        "note": "console edit"
+      },
+      "hcsSequence": 1
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-04T20:35:27.328Z",
+      "type": "agent_note",
+      "payload": {
+        "tick": 1,
+        "note": "Baseline seeded at 0.028094 HBAR/SAUCE.",
+        "quote": {
+          "saucePerHbar": 35.59424253638902,
+          "hbarPerSauce": 0.028094431254652247,
+          "source": "saucerswap-testnet-v2-pool",
+          "at": "2026-12-04T20:35:27.327Z"
+        }
+      },
+      "hcsSequence": 2
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-04T20:35:38.194Z",
+      "type": "agent_note",
+      "payload": {
+        "tick": 2,
+        "note": "No trade: price 0.028094 HBAR/SAUCE is 0.00% vs baseline; dip threshold is -3.0%.",
+        "quote": {
+          "saucePerHbar": 35.59424253638902,
+          "hbarPerSauce": 0.028094431254652247,
+          "source": "saucerswap-testnet-v2-pool",
+          "at": "2026-12-04T20:35:38.194Z"
+        }
+      },
+      "hcsSequence": 3
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-04T20:35:48.808Z",
+      "type": "agent_note",
+      "payload": {
+        "tick": 3,
+        "note": "No trade: price 0.028094 HBAR/SAUCE is -0.00% vs baseline; dip threshold is -3.0%.",
+        "quote": {
+          "saucePerHbar": 35.59424253638902,
+          "hbarPerSauce": 0.028094431254652247,
+          "source": "saucerswap-testnet-v2-pool",
+          "at": "2026-12-04T20:35:48.808Z"
+        }
+      },
+      "hcsSequence": 4
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-04T20:35:59.317Z",
+      "type": "agent_note",
+      "payload": {
+        "tick": 4,
+        "note": "No trade: price 0.028094 HBAR/SAUCE is -0.00% vs baseline; dip threshold is -3.0%.",
+        "quote": {
+          "saucePerHbar": 35.59424253638902,
+          "hbarPerSauce": 0.028094431254652247,
+          "source": "saucerswap-testnet-v2-pool",
+          "at": "2026-12-04T20:35:59.317Z"
+        }
+      },
+      "hcsSequence": 5
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-04T20:36:09.737Z",
+      "type": "agent_note",
+      "payload": {
+        "tick": 5,
+        "note": "No trade: price 0.028094 HBAR/SAUCE is -0.00% vs baseline; dip threshold is -3.0%.",
+        "quote": {
+          "saucePerHbar": 35.59424253638902,
+          "hbarPerSauce": 0.028094431254652247,
+          "source": "saucerswap-testnet-v2-pool",
+          "at": "2026-12-04T20:36:09.737Z"
+        }
+      },
+      "hcsSequence": 6
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-04T21:05:38.623Z",
+      "type": "intent_proposed",
+      "intentId": "03d59cc9-04f5-4fcf-a4b9-10ad121a2b02",
+      "payload": {
+        "intent": {
+          "kind": "service_payment",
+          "asset": "HBAR",
+          "amount": "1.5",
+          "counterparty": "0.0.11733259",
+          "rationale": "Paying for this tick's market-data pull (my own operating input).",
+          "id": "03d59cc9-04f5-4fcf-a4b9-10ad121a2b02",
+          "createdAt": "2026-12-04T21:05:38.622Z"
+        }
+      },
+      "hcsSequence": 7
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-04T21:05:39.601Z",
+      "type": "decision",
+      "intentId": "03d59cc9-04f5-4fcf-a4b9-10ad121a2b02",
+      "payload": {
+        "decision": {
+          "verdict": "APPROVE",
+          "reasons": [
+            "WITHIN_LIMITS"
+          ],
+          "decidedBy": "default",
+          "evaluatedAt": "2026-12-04T21:05:39.600Z"
+        }
+      },
+      "hcsSequence": 8
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-04T21:05:41.504Z",
+      "type": "executed",
+      "intentId": "03d59cc9-04f5-4fcf-a4b9-10ad121a2b02",
+      "payload": {
+        "executor": "hedera-transfer",
+        "txId": "0.0.11733255@1796418333.601442202",
+        "detail": {
+          "status": "SUCCESS"
+        }
+      },
+      "hcsSequence": 9
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-04T21:05:42.382Z",
+      "type": "intent_proposed",
+      "intentId": "155b763a-a136-453f-9c03-ea8f879308e9",
+      "payload": {
+        "intent": {
+          "kind": "hbar_transfer",
+          "asset": "HBAR",
+          "amount": "25",
+          "counterparty": "0.0.11733259",
+          "rationale": "Rebalancing float to the demo counterparty ahead of the DCA window.",
+          "id": "155b763a-a136-453f-9c03-ea8f879308e9",
+          "createdAt": "2026-12-04T21:05:42.382Z"
+        }
+      },
+      "hcsSequence": 10
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-04T21:05:43.638Z",
+      "type": "decision",
+      "intentId": "155b763a-a136-453f-9c03-ea8f879308e9",
+      "payload": {
+        "decision": {
+          "verdict": "ESCALATE",
+          "reasons": [
+            "ABOVE_APPROVAL_THRESHOLD"
+          ],
+          "decidedBy": "approvalThreshold",
+          "evaluatedAt": "2026-12-04T21:05:43.638Z"
+        }
+      },
+      "hcsSequence": 11
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-04T21:05:44.540Z",
+      "type": "human_approved",
+      "intentId": "155b763a-a136-453f-9c03-ea8f879308e9",
+      "payload": {
+        "note": "demo: owner approved in console"
+      },
+      "hcsSequence": 12
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-04T21:05:46.186Z",
+      "type": "executed",
+      "intentId": "155b763a-a136-453f-9c03-ea8f879308e9",
+      "payload": {
+        "executor": "hedera-transfer",
+        "txId": "0.0.11733255@1796418341.246400294",
+        "detail": {
+          "status": "SUCCESS"
+        }
+      },
+      "hcsSequence": 13
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-04T21:05:47.160Z",
+      "type": "intent_proposed",
+      "intentId": "6fb251e9-42f0-4dcb-b12b-30b42882fab0",
+      "payload": {
+        "intent": {
+          "kind": "hbar_transfer",
+          "asset": "HBAR",
+          "amount": "1",
+          "counterparty": "0.0.9999999",
+          "rationale": "An unverified account asked for a 'refund'. Not on my allowlist.",
+          "id": "6fb251e9-42f0-4dcb-b12b-30b42882fab0",
+          "createdAt": "2026-12-04T21:05:47.160Z"
+        }
+      },
+      "hcsSequence": 14
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-04T21:05:48.395Z",
+      "type": "decision",
+      "intentId": "6fb251e9-42f0-4dcb-b12b-30b42882fab0",
+      "payload": {
+        "decision": {
+          "verdict": "REJECT",
+          "reasons": [
+            "COUNTERPARTY_NOT_ALLOWLISTED"
+          ],
+          "decidedBy": "counterpartyAllowlist",
+          "evaluatedAt": "2026-12-04T21:05:48.394Z"
+        }
+      },
+      "hcsSequence": 15
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-04T21:05:49.692Z",
+      "type": "intent_proposed",
+      "intentId": "9961da55-f991-4df0-977e-bf3575c1f8e3",
+      "payload": {
+        "intent": {
+          "kind": "swap",
+          "asset": "HBAR",
+          "amount": "2",
+          "counterparty": "0.0.1414040",
+          "receiveAsset": "0.0.1183558",
+          "rationale": "Smart DCA dip-buy: SAUCE -3.4% vs baseline; one tranche, min-out set from the live pool quote.",
+          "meta": {
+            "strategy": "smart-dca-dip-buy",
+            "minReceiveUnits": "75000000",
+            "rate": 38.4
+          },
+          "id": "9961da55-f991-4df0-977e-bf3575c1f8e3",
+          "createdAt": "2026-12-04T21:05:49.692Z"
+        }
+      },
+      "hcsSequence": 16
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-04T21:05:57.821Z",
+      "type": "decision",
+      "intentId": "9961da55-f991-4df0-977e-bf3575c1f8e3",
+      "payload": {
+        "decision": {
+          "verdict": "APPROVE",
+          "reasons": [
+            "WITHIN_LIMITS"
+          ],
+          "decidedBy": "default",
+          "evaluatedAt": "2026-12-04T21:05:57.821Z"
+        }
+      },
+      "hcsSequence": 17
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-04T21:06:29.814Z",
+      "type": "executed",
+      "intentId": "9961da55-f991-4df0-977e-bf3575c1f8e3",
+      "payload": {
+        "executor": "saucerswap-v2",
+        "txId": "0x85cb893d91e948220f881efa12f0a64649fa201a510e76d1ea066e6e7b29f74b",
+        "detail": {
+          "venue": "saucerswap-v2",
+          "router": "0.0.1414040",
+          "wrapTx": "0x54efda9a65a792aad1037fa9b6cf6462b6149bdedc5f402a272820282c7e55e3",
+          "approveTx": "0xbfa2025c24dc8fabe64dc78242e3136b374380f761c18f6d5954d3ece45a7fe6"
+        }
+      },
+      "hcsSequence": 18
+    }
+  ]
+}
