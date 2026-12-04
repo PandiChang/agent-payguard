@@ -133,6 +133,7 @@ npm run demo -- --live             # the four acts, on testnet for real
   submitted by Dec 6, 17:00 UTC. Solo entry.
 - Prize targeted: Hedera — Smartest DeFi Agent ($7,000).
 - **On-chain proof (Hedera testnet, live run 2026-12-05, all links verified)**:
+  - The recorded run itself is committed at `data/state.json`: clone this repo, `npm install`, `npm run console`, and the ledger / audit views show the actual policy, all four demo records and the 18-event audit trail — no setup or keys needed to look.
   - Agent account: [0.0.11733255](https://hashscan.io/testnet/account/0.0.11733255)
   - HCS audit topic: [0.0.11733511](https://hashscan.io/testnet/topic/0.0.11733511) — 18 events for the recorded demo run (policy edit, 5 strategy ticks, all four acts), replayable from the Mirror Node
   - Act 1 — small payment, APPROVE → executed: [tx](https://hashscan.io/testnet/transaction/0.0.11733255@1796418333.601442202)
